@@ -7,8 +7,15 @@
       <% if (locals.users) {%> <% users.forEach(function(user) { %>
       <div class="inner-container">
         <div class="user-details-list">
-          <p>Name: <%= user.firstName %> <%= user.lastName %> <br /></p>
           <p>ID: <%= user.id %></p>
+          <p>Name: <%= user.firstName %> <%= user.lastName %></p>
+          <p>Email: <%= user.email %></p>
+          <% if (user.age) { %>
+            <p>Age: <%= user.age %></p>
+          <% } %>
+          <% if (user.bio) { %>
+            <p>Bio: <%= user.bio %></p>
+          <% } %>
         </div>
         <div class="inner-controls">
           <a href="/<%= user.id %>/update">Update</a>

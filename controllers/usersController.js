@@ -5,28 +5,53 @@ const { body, validationResult, matchedData } = require("express-validator");
 // We retrieve all validated data via the matchedData() function to ensure all the data we get will include any sanitization done (such as trimmed data).
 const usersStorage = require("../storages/usersStorage");
 
+// Error messages
 const alphaErr = "must only contain letters.";
 const lengthErr = "must be between 1 and 10 characters.";
+const emailErr = "Please enter a valid email address."
+const numberErr = "must be a number between 18 and 120.";
+const bioLengthErr = "cannot exceed 200 characters.";
+
+// Title variables
+const userListTitle = "User list";
+const createUserTitle = "Create user";
+const updateUserTitle = "Update user";
 
 const validateUser = [
   body("firstName")
     .trim()
     .isAlpha()
     .withMessage(`First name ${alphaErr}`)
-    .isLength({ min: 1, max: 10 })
+    .isLength({ min: 1, max: 15 })
     .withMessage(`First name ${lengthErr}`),
   body("lastName")
     .trim()
     .isAlpha()
     .withMessage(`Last name ${alphaErr}`)
-    .isLength({ min: 1, max: 10 })
+    .isLength({ min: 1, max: 15 })
     .withMessage(`Last name ${lengthErr}`),
+  body("email")
+    .trim()
+    .isEmail()
+    .withMessage(emailErr)
+    .isLength({ min: 1, max: 20 })
+    .withMessage(`Email ${lengthErr}`),
+  body("age")
+    .optional({ values: "falsy" })
+    .trim()
+    .isInt({ min: 18, max: 120 })
+    .withMessage(`Age ${numberErr}`),
+  body("bio")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ min: 0, max: 200 })
+    .withMessage(`Bio ${bioLengthErr}`),
 ];
 
 // --- List users ---
 exports.usersListGet = (req, res) => {
   res.render("index", {
-    title: "User list",
+    title: userListTitle,
     users: usersStorage.getUsers(),
   });
 };
@@ -34,7 +59,7 @@ exports.usersListGet = (req, res) => {
 // --- Create user (GET) ---
 exports.usersCreateGet = (req, res) => {
   res.render("createUser", {
-    title: "Create user",
+    title: createUserTitle,
   });
 };
 
@@ -46,12 +71,12 @@ exports.usersCreatePost = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("createUser", {
-        title: "Create user",
+        title: createUserTitle,
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.addUser({ firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   }
 ];
@@ -62,7 +87,7 @@ exports.usersCreatePost = [
 exports.usersUpdateGet = (req, res) => {
   const user = usersStorage.getUser(req.params.id);
   res.render("updateUser", {
-    title: "Update user",
+    title: updateUserTitle,
     user: user,
   });
 };
@@ -75,13 +100,13 @@ exports.usersUpdatePost = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("updateUser", {
-        title: "Update user",
+        title: updateUserTitle,
         user: user,
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.updateUser(req.params.id, { firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.updateUser(req.params.id, { firstName, lastName, email, age, bio });
     res.redirect("/");
   },
 ];

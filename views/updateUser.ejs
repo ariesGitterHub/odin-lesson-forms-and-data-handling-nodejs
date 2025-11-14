@@ -27,6 +27,23 @@
           value="<%= user.lastName %>"
           required
         />
+        <label for="email">Update Email</label>
+        <input 
+          type="email" 
+          name="email" 
+          value="<%= user.email %>" 
+          required 
+        />
+        <label for="age">Update Age</label>
+        <input 
+          type="number" 
+          name="age" 
+          value="<%= user.age %>" 
+        />
+        <label for="bio">Update Bio</label>
+        <textarea 
+          name="bio" 
+        ><%= user.bio %></textarea>
         <div class="inner-controls">
           <button type="submit">Update User</button>
         </div>

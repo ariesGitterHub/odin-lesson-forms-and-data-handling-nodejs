@@ -134,9 +134,13 @@ label {
   text-transform: uppercase;
 }
 
-input {
+input, textarea {
   margin-bottom: 0.5rem;
   padding: 0.25rem;
+}
+
+textarea {
+  height: 4rem;
 }
 
 .create-bg-color {
