@@ -7,7 +7,7 @@
     <h1><%= title %></h1>
     <div class="outer-container">
       <div class="search-directions">
-        Search using first or last name, or by email
+        Search using first or last name, email, or any combination of the three
       </div>
       <form
         class="inner-container search-bg-color"
@@ -85,7 +85,7 @@
     %>
 
     <!-- Search performed but no results -->
-    <p>No users found for "<%= querySummary %>"</p>
+    <p class="no-results" >No users found for "<%= querySummary %>"</p>
 
   <% } %>
 
