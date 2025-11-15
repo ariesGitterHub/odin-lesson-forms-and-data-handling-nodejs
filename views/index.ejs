@@ -7,7 +7,7 @@
       <% if (locals.users) {%> <% users.forEach(function(user) { %>
       <div class="inner-container">
         <div class="user-details-list">
-          <p>ID: <%= user.id %></p>
+          <p>ID#: <%= user.id %></p>
           <p>Name: <%= user.firstName %> <%= user.lastName %></p>
           <p>Email: <%= user.email %></p>
           <% if (user.age) { %>
@@ -37,6 +37,7 @@
       <% }); %> <% } %>
       <div class="outer-controls">
         <a href="/create">Create a user</a>
+        <a href="/search">Search users</a>
       </div>
     </div>
   </body>

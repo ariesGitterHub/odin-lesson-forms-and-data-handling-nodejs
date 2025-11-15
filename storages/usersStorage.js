@@ -22,6 +22,16 @@ class UsersStorage {
     return this.storage[id];
   }
 
+  // searchUsers(query) {
+  //   const q = query.toLowerCase();
+  //   return Object.values(this.storage).filter(
+  //     (user) =>
+  //       user.firstName.toLowerCase().includes(q) ||
+  //       user.lastName.toLowerCase().includes(q) ||
+  //       user.email.toLowerCase().includes(q)
+  //   );
+  // }
+
   updateUser(id, { firstName, lastName, email, age, bio }) {
     this.storage[id] = { id, firstName, lastName, email, age, bio };
   }

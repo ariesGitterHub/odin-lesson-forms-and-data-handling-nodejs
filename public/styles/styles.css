@@ -14,6 +14,7 @@
   --index-color: #958395;
   --create-bg-color: #966161;
   --update-bg-color: #616596;
+  --search-bg-color: #619673;
   --hover-color: #ffd700;
   --error-color: #a31919;
 }
@@ -57,6 +58,8 @@ h1 {
 .outer-container {
   height: fit-content;
   width: fit-content;
+  display: flex;
+  flex-direction: column;
   background-color: var(--white);
   border-radius: var(--border-radius);
   color: var(--white);
@@ -84,6 +87,10 @@ h1 {
   border-radius: var(--border-radius);
   margin-bottom: 0.5rem;
   padding: 0.5rem;
+    /* WORD BREAKING HERE!!! For super long words entered by the user.*/
+  overflow-wrap: break-word;
+  word-wrap: break-word; /* legacy */
+  word-break: break-word; /* extra robustness */
 }
 
 p {
@@ -112,7 +119,7 @@ button {
   font-family: var(--font-title);
   font-size: 1rem;
   text-transform: uppercase;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.8rem;
 }
 
 a:hover,
@@ -123,6 +130,7 @@ button:hover {
 
 .outer-controls {
   display: flex;
+  gap: 0.75rem;
   justify-content: center;
   margin: 1rem;
 }
@@ -134,7 +142,8 @@ label {
   text-transform: uppercase;
 }
 
-input, textarea {
+input,
+textarea {
   margin-bottom: 0.5rem;
   padding: 0.25rem;
 }
@@ -149,6 +158,9 @@ textarea {
 
 .update-bg-color {
   background-color: var(--update-bg-color);
+}
+.search-bg-color {
+  background-color: var(--search-bg-color);
 }
 
 .errors,
@@ -167,4 +179,53 @@ ul {
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
+}
+
+.search-directions {
+  color: var(--text-color);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+  margin: 0.25rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.search-results-container {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--main-color);
+  border: 2px solid var(--black);
+  border-radius: var(--border-radius);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+  margin: 0.5rem;
+  padding: 0.5rem;
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-text);
+  padding: 0.5rem;
+  /* WORD BREAKING HERE!!! For super long words entered by the user.*/
+  overflow-wrap: break-word;
+  word-wrap: break-word; /* legacy */
+  word-break: break-word; /* extra robustness */
+}
+
+.name-result {
+  color: var(--hover-color);
+  font-weight: 600;
+}
+
+.bio-result {
+  margin-bottom: 0.25rem;
+}
+
+hr {
+  border: 1px dashed var(--index-color);
+  margin-bottom: 0.75rem;
 }

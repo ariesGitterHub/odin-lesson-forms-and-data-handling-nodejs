@@ -14,6 +14,7 @@ const bioLengthErr = "cannot exceed 200 characters.";
 
 // Title variables
 const userListTitle = "User list";
+const userSearchTitle = "Search users";
 const createUserTitle = "Create user";
 const updateUserTitle = "Update user";
 
@@ -55,6 +56,61 @@ exports.usersListGet = (req, res) => {
     users: usersStorage.getUsers(),
   });
 };
+
+// --- Search users ---
+// exports.usersSearchGet = (req, res) => {
+//   res.render("search", {
+//     title: userSearchTitle,
+//     users: usersStorage.searchUsers(req.query.q),
+//   });
+// };
+
+// --- Search users ---
+// exports.usersSearchGet = (req, res) => {
+//   const q = req.query.q ? req.query.q.toLowerCase() : "";
+
+//   const users = usersStorage.getUsers();
+
+//   const filtered = users.filter((user) => {
+//     return (
+//       user.firstName.toLowerCase().includes(q) ||
+//       user.lastName.toLowerCase().includes(q) ||
+//       user.email.toLowerCase().includes(q)
+//     );
+//   });
+
+//   res.render("search", {
+//     title: userSearchTitle,
+//     users: filtered,
+//     q: req.query.q || "",
+//   });
+// };
+
+exports.usersSearchGet = (req, res) => {
+  const { firstName = "", lastName = "", email = "" } = req.query;
+
+  const f = firstName.toLowerCase();
+  const l = lastName.toLowerCase();
+  const e = email.toLowerCase();
+
+  const users = usersStorage.getUsers();
+
+  const filtered = users.filter((user) => {
+    const matchFirst = f && user.firstName.toLowerCase().includes(f);
+    const matchLast = l && user.lastName.toLowerCase().includes(l);
+    const matchEmail = e && user.email.toLowerCase().includes(e);
+
+    return matchFirst || matchLast || matchEmail;
+  });
+
+  res.render("search", {
+    title: userSearchTitle,
+    users: filtered,
+    q: { firstName, lastName, email }, // for repopulating form
+  });
+};
+
+
 
 // --- Create user (GET) ---
 exports.usersCreateGet = (req, res) => {
